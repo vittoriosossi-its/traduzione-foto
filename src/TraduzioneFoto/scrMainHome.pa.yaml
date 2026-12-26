@@ -1,0 +1,254 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrMainHome:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - htmlHomeUI:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height
+            HtmlText: |-
+              ="
+              <div style='
+                font-family: Segoe UI, -apple-system, sans-serif;
+                background-color: #F8F6F0;
+                width: 100%;
+                height: " & htmlHomeUI.Height & "px;
+                padding: 26px 20px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+              '>
+
+                <!-- HEADER BANNER -->
+                <div style='
+                  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+                  color: #FFFFFF;
+                  padding: 22px 20px;
+                  border-radius: 20px;
+                  box-shadow: 0px 8px 24px rgba(44, 62, 80, 0.18);
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #A0AEC0; font-weight: 600;'>E-Reader & Scanner</div>
+                  <div style='font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px;'>Crafty OCR Reader</div>
+                  <div style='font-size: 13px; color: #CBD5E0; margin-top: 4px; font-style: italic;'>
+                    La tua libreria portatile per manuali e progetti
+                  </div>
+                </div>
+
+                <!-- SPAZIO DEDICATO AL LOGO (Sotto l'header, prima dei pulsanti) -->
+                <div style='
+                  background-color: #FFFFFF;
+                  border: 1px solid #E2E8F0;
+                  border-radius: 20px;
+                  height: 150px;
+                  margin-top: 16px;
+                  box-shadow: 0px 4px 16px rgba(0,0,0,0.05);
+                  width: 100%;
+                  box-sizing: border-box;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                '>
+                  <!-- Sovrapponi qui il tuo controllo Immagine nativo con il logo -->
+                </div>
+
+                <!-- CONTAINER CARD AZIONI -->
+                <div style='display: flex; flex-direction: column; gap: 14px; width: 100%; margin: 16px 0;'>
+
+                  <!-- CARD 1: LIBRERIA -->
+                  <div style='
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 18px;
+                    padding: 18px 20px;
+                    box-shadow: 0px 4px 16px rgba(0,0,0,0.06);
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                    width: 100%;
+                    box-sizing: border-box;
+                  '>
+                    <div style='
+                      background: #EBF8FF;
+                      width: 52px;
+                      height: 52px;
+                      min-width: 52px;
+                      border-radius: 14px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 24px;
+                    '>📚</div>
+                    <div style='flex-grow: 1;'>
+                      <div style='font-size: 17px; font-weight: 700; color: #1A202C;'>Libreria Personale</div>
+                      <div style='font-size: 13px; color: #718096; margin-top: 3px;'>Sfoglia e leggi i tuoi libri salvati</div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 2: CREA LIBRO -->
+                  <div style='
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 18px;
+                    padding: 18px 20px;
+                    box-shadow: 0px 4px 16px rgba(0,0,0,0.06);
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                    width: 100%;
+                    box-sizing: border-box;
+                  '>
+                    <div style='
+                      background: #E6FFFA;
+                      width: 52px;
+                      height: 52px;
+                      min-width: 52px;
+                      border-radius: 14px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 24px;
+                    '>➕</div>
+                    <div style='flex-grow: 1;'>
+                      <div style='font-size: 17px; font-weight: 700; color: #1A202C;'>Crea Nuovo Libro</div>
+                      <div style='font-size: 13px; color: #718096; margin-top: 3px;'>Crea una nuova raccolta di pagine</div>
+                    </div>
+                  </div>
+
+                  <!-- CARD 3: SCANNER / AGGIUNGI PAGINA -->
+                  <div style='
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 18px;
+                    padding: 18px 20px;
+                    box-shadow: 0px 4px 16px rgba(0,0,0,0.06);
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                    width: 100%;
+                    box-sizing: border-box;
+                  '>
+                    <div style='
+                      background: #FEFCBF;
+                      width: 52px;
+                      height: 52px;
+                      min-width: 52px;
+                      border-radius: 14px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 24px;
+                    '>📷</div>
+                    <div style='flex-grow: 1;'>
+                      <div style='font-size: 17px; font-weight: 700; color: #1A202C;'>Scansiona & Traduci</div>
+                      <div style='font-size: 13px; color: #718096; margin-top: 3px;'>Fotografa, estrai e traduci pagine</div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- FOOTER UTENTE -->
+                <div style='
+                  padding: 14px;
+                  background: #EDF2F7;
+                  border-radius: 30px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 8px;
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <span style='font-size: 16px;'>👤</span>
+                  <span style='font-size: 14px; color: #4A5568; font-weight: 600;'>
+                    Benvenuto/a, " & User().FullName & "
+                  </span>
+                </div>
+
+              </div>
+              "
+            Width: =Parent.Width
+      - btnCreateNewBook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =95
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 0, 0, 0.05)
+            OnSelect: |-
+              =NewForm(FormNewBook);
+              Navigate(scrFormNewBook, ScreenTransition.Cover)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =576
+            X: =24
+            Y: =712
+      - btnAddPage:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =91
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 0, 0, 0.05)
+            OnSelect: =Navigate(scrTranslatorCapture, ScreenTransition.Cover)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =576
+            X: =32
+            Y: =824
+      - btnLibraryCheck:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =102
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 0, 0, 0.05)
+            OnSelect: =Navigate(scrLibrary, ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =576
+            X: =32
+            Y: =610
+      - Image1:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =414
+            Image: =logo
+            ImagePosition: =ImagePosition.Stretch
+            Width: =584
+            X: =24
+            Y: =172

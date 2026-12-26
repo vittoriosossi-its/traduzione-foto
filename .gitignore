@@ -1,0 +1,22 @@
+# Esportazioni: si versiona il contenuto spacchettato
+*.zip
+
+# Dati
+*.csv
+*.xlsx
+data-raw/
+
+# Segreti e connessioni
+.env
+.env.*
+!.env.example
+local.settings.json
+Connections/
+
+# File di lavoro
+.venv/
+__pycache__/
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store

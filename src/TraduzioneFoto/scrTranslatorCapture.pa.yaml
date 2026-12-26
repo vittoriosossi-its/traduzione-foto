@@ -1,0 +1,182 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrTranslatorCapture:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - htmlCaptureUI:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height
+            HtmlText: |-
+              ="
+              <div style='
+                font-family: Segoe UI, -apple-system, sans-serif;
+                background-color: #F8F6F0;
+                width: 100%;
+                height: " & htmlCaptureUI.Height & "px;
+                padding: 24px 20px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+              '>
+
+                <!-- HEADER CON TASTO INDIETRO E TITOLO -->
+                <div style='
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+                  color: #FFFFFF;
+                  padding: 16px 20px;
+                  border-radius: 18px;
+                  box-shadow: 0px 8px 24px rgba(44, 62, 80, 0.15);
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <div style='
+                    font-size: 40px;
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 10px;
+                    background: rgba(255,255,255,0.15);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  '>⬅️</div>
+                  <div>
+                    <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #A0AEC0; font-weight: 600;'>Scanner OCR</div>
+                    <div style='font-size: 20px; font-weight: 700;'>Acquisisci Pagina</div>
+                  </div>
+                </div>
+
+                <!-- AREA DI SCANSIONE / CORNICE PER L'IMMAGINE -->
+                <div style='
+                  background: #FFFFFF;
+                  border: 2px dashed #CBD5E0;
+                  border-radius: 20px;
+                  padding: 16px;
+                  box-shadow: 0px 6px 20px rgba(0,0,0,0.04);
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  width: 100%;
+                  height: 380px;
+                  box-sizing: border-box;
+                  position: relative;
+                '>
+                  <div style='
+                    font-size: 13px;
+                    color: #A0AEC0;
+                    text-align: center;
+                    margin-bottom: 8px;
+                    font-weight: 500;
+                  '>
+                    📸 Tocca l'area per scattare o selezionare la pagina
+                  </div>
+                </div>
+
+                <!-- PULSANTE INVIA (CARD VISIVA) -->
+                <div style='
+                  background: linear-gradient(135deg, #319795 0%, #2B6CB0 100%);
+                  color: #FFFFFF;
+                  padding: 18px;
+                  border-radius: 16px;
+                  box-shadow: 0px 6px 20px rgba(49, 151, 149, 0.3);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 12px;
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <span style='font-size: 20px;'>✨</span>
+                  <span style='font-size: 18px; font-weight: 700; letter-spacing: 0.5px;'>Invia per Estrazione OCR</span>
+                </div>
+
+              </div>
+              "
+            Width: =Parent.Width
+      - UploadedImage1:
+          Control: Image@2.2.3
+          Group: AddMediaWithImage1
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =379
+            Image: =If(IsBlank(AddMediaButton1.Media), "", AddMediaButton1.Media)
+            ImagePosition: =ImagePosition.Fill
+            Width: =575
+            X: =26
+            Y: =386
+      - AddMediaButton1:
+          Control: AddMedia@2.2.1
+          Group: AddMediaWithImage1
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Height: =379
+            Size: =25
+            Text: =""
+            X: =26
+            Y: =386
+      - btnUploadImage:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 0, 0, 0.05)
+            OnSelect: |-
+              =UpdateContext({
+                  varFotoBase64: Substitute(
+                      JSON(UploadedImage1.Image, JSONFormat.IncludeBinaryData),
+                      """",
+                      ""
+                  )
+              });
+              Set(
+                  varRisultato,
+                  ElaboraImmagineOCR.Run({text: varFotoBase64, text_1: ""})
+              );
+              Set(varTestoOriginale, varRisultato.testo_originale);
+              Set(varTestoTradotto, varRisultato.testo_tradotto);
+              Set(varImmagineOriginale, UploadedImage1.Image);
+              Navigate(scrOriginalText, ScreenTransition.Cover)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =575
+            X: =26
+            Y: =1049
+      - icoCaptureBacktoMain:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0)
+            Height: =53
+            HoverFill: =RGBA(255, 255, 255, 0.1)
+            Icon: =Icon.ArrowLeft
+            OnSelect: =Navigate(scrMainHome, ScreenTransition.Fade)
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            TabIndex: =1
+            Width: =50
+            X: =40
+            Y: =40

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>vicsos_dau25vittoriosossi001_12478</Name>
+  <AppVersion>2026-12-26T09:14:05Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26121.9.0</CreatedByClientVersion>
+  <MinClientVersion>3.26121.9.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26121.9","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>DAU_25_Vittorio_Sossi_001</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher xsi:nil="true"></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"c807114c-92c1-4774-8055-d26535eb16fb":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"Flussi di logica","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["SalvaFileSharePoint"],"dependencies":["2ce4e97e-4ac0-4906-9f26-2ff7fffa837f"],"dependents":[],"parameterHints":{"workflowName":{"value":"1b26ebe7-8b78-4372-b84e-d8ed35becac8"},"workflowEntityId":{},"workflowDisplayName":{"value":"SalvaFileSharePoint"},"2ce4e97e-4ac0-4906-9f26-2ff7fffa837f":{"value":"shared_sharepointonline"}},"parameterHintsV2":{"workflowName":{"value":"1b26ebe7-8b78-4372-b84e-d8ed35becac8"},"workflowEntityId":{},"workflowDisplayName":{"value":"SalvaFileSharePoint"},"shared_sharepointonline":{"value":"2ce4e97e-4ac0-4906-9f26-2ff7fffa837f"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"2ce4e97e-4ac0-4906-9f26-2ff7fffa837f":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png","dataSources":["L001Libri","L002Pagine","Documenti","L099Objects"],"dependencies":[],"dependents":["c807114c-92c1-4774-8055-d26535eb16fb"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{"https://itsictpiemonte.sharepoint.com/sites/OCR_App_DAU_2026":{"dataSources":{"L001Libri":{"tableName":"db1a8b37-66cc-4919-9446-f9909d79049a"},"L002Pagine":{"tableName":"785998cf-8c9c-403b-baf6-b4398e4ccaae"},"Documenti":{"tableName":"c5238cb0-ce62-4ba9-85c7-7b3e1ad9c661"},"L099Objects":{"tableName":"9de4b99a-e284-4d01-860f-c9a2f53858ce"}}}},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read","providers/PowerPlatform.Governance/Operations/Write"]},"b0618f41-46b0-4454-9103-d115ca7cbf8e":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"Flussi di logica","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["ElaboraImmagineOCR"],"dependencies":[],"dependents":[],"parameterHints":{"workflowName":{"value":"7ed0ffe0-239f-4195-848f-69ac66e8445e"},"workflowEntityId":{},"workflowDisplayName":{"value":"ElaboraImmagineOCR"}},"parameterHintsV2":{"workflowName":{"value":"7ed0ffe0-239f-4195-848f-69ac66e8445e"},"workflowEntityId":{},"workflowDisplayName":{"value":"ElaboraImmagineOCR"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"8ed32f4a-0ad6-48af-81da-a7587c25c666":{"id":"/providers/microsoft.powerapps/apis/shared_office365users","displayName":"Utenti di Office 365","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1818/1.0.1818.4788/office365users/icon.png","dataSources":["UtentidiOffice365"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard"}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/vicsos_dau25vittoriosossi001_12478_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/vicsos_dau25vittoriosossi001_12478_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/vicsos_dau25vittoriosossi001_12478_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>

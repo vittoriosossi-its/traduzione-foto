@@ -1,0 +1,229 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrTranslatedText:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - lblTranslatedTextHeader:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            FocusedBorderThickness: =1
+            Font: =Font.'Open Sans'
+            TabIndex: =1
+            Text: ="Testo Tradotto"
+            X: =40
+            Y: =40
+      - lblTranslatedText:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =2
+            Font: =Font.'Open Sans'
+            Height: =400
+            Overflow: =Overflow.Scroll
+            Text: =varTestoTradotto
+            Visible: =false
+            X: =40
+            Y: =167
+      - htmlTranslatedLayoutUI:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height
+            HtmlText: |-
+              ="
+              <div style='
+                font-family: Segoe UI, -apple-system, sans-serif;
+                background-color: #F8F6F0;
+                width: 100%;
+                height: " & htmlTranslatedLayoutUI.Height & "px;
+                padding: 24px 20px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+              '>
+
+                <!-- HEADER CON TASTO INDIETRO INTEGRATO -->
+                <div style='
+                  display: flex;
+                  align-items: center;
+                  gap: 14px;
+                  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+                  color: #FFFFFF;
+                  padding: 16px 20px;
+                  border-radius: 18px;
+                  box-shadow: 0px 8px 24px rgba(44, 62, 80, 0.15);
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <div style='
+                    font-size: 40px;
+                    width: 46px;
+                    height: 46px;
+                    min-width: 46px;
+                    border-radius: 12px;
+                    background: rgba(255,255,255,0.18);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  '>⬅️</div>
+                  <div>
+                    <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #A0AEC0; font-weight: 600;'>Traduzione Completata</div>
+                    <div style='font-size: 20px; font-weight: 700;'>Testo Tradotto</div>
+                  </div>
+                </div>
+
+                <!-- AREA LETTURA E-READER (CORNICE PER L'HTML TRADOTTO) -->
+                <div style='
+                  background: #FFFFFF;
+                  border: 1px solid #E2E8F0;
+                  border-radius: 18px;
+                  padding: 18px;
+                  box-shadow: 0px 4px 16px rgba(0,0,0,0.05);
+                  flex-grow: 1;
+                  display: flex;
+                  flex-direction: column;
+                  margin: 16px 0;
+                  box-sizing: border-box;
+                '>
+                  <div style='font-size: 12px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;'>
+                    🇮🇹 Pagina Tradotta (HTML)
+                  </div>
+                  <!-- Spazio riservato al controllo htmlTranslatedText -->
+                  <div style='flex-grow: 1; width: 100%;'></div>
+                </div>
+
+                <!-- CONTENITORE AZIONI (PULSANTI IN BASSO) -->
+                <div style='display: flex; flex-direction: column; gap: 12px; width: 100%;'>
+
+                  <!-- CARD AZIONE 1: AGGIUNGI A LIBRO (PRIMARIA) -->
+                  <div style='
+                    background: linear-gradient(135deg, #2B6CB0 0%, #2C5282 100%);
+                    color: #FFFFFF;
+                    padding: 16px;
+                    border-radius: 16px;
+                    box-shadow: 0px 6px 18px rgba(43, 108, 176, 0.28);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    width: 100%;
+                    box-sizing: border-box;
+                  '>
+                    <span style='font-size: 20px;'>📚</span>
+                    <span style='font-size: 17px; font-weight: 700; letter-spacing: 0.5px;'>Aggiungi a Libro</span>
+                  </div>
+
+                  <!-- CARD AZIONE 2: INVIA MAIL PDF (SECONDARIA) -->
+                  <div style='
+                    background: #FFFFFF;
+                    border: 1.5px solid #CBD5E0;
+                    color: #2D3748;
+                    padding: 14px;
+                    border-radius: 16px;
+                    box-shadow: 0px 4px 12px rgba(0,0,0,0.04);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    width: 100%;
+                    box-sizing: border-box;
+                  '>
+                    <span style='font-size: 20px;'>✉️</span>
+                    <span style='font-size: 16px; font-weight: 700; color: #2B6CB0;'>Invia via Mail (PDF)</span>
+                  </div>
+
+                </div>
+
+              </div>
+              "
+            Width: =Parent.Width
+      - htmlTranslatedText:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            DisplayMode: =DisplayMode.View
+            Font: =Font.'Open Sans'
+            Height: =787
+            HtmlText: =varTestoTradotto
+            PaddingBottom: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Width: =573
+            X: =27
+            Y: =180
+      - btnAddtoBook:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =58
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(255, 255, 255, 0.15)
+            OnSelect: "=Patch(\n    L002Pagine,\n    Defaults(L002Pagine),\n    {\n        \n        ID_Libro: {\n            Id: drpSelectedBook.Selected.IDLibri,\n            Value: drpSelectedBook.Selected.Title\n        },\n        NumeroPagina: Coalesce(\n            Max(\n                Filter(\n                    L002Pagine, \n                    ID_Libro.Id = drpSelectedBook.Selected.IDLibri\n                ), \n                NumeroPagina\n            ), \n            0\n        ) + 1,\n        TestoOriginale: varTestoOriginale,\n        TestoTradotto: lblTranslatedText.Text,\n        ImmagineOriginale: varImmagineOriginale\n    }\n);\nSet(varLibroSelezionato, drpSelectedBook.SelectedText);\nNotify(\"Pagina salvata nel libro!\", NotificationType.Success);\nNavigate(scrBookDetail, ScreenTransition.Fade)"
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =573
+            X: =27
+            Y: =990
+      - btnSendMail:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =51
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(255, 255, 255, 0.15)
+            OnSelect: |-
+              =SalvaFileSharePoint.Run(
+                  "Traduzione_" & Text(Now(), "yyyyMMdd_hhmmss") & ".txt",
+                  lblTranslatedText.Text
+              );
+
+              Notify("File inviato a SharePoint! Il processo email è stato avviato.", NotificationType.Success)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Text: =""
+            Width: =573
+            X: =27
+            Y: =1062
+      - btnBacktoOriginalText:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =56
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(255, 255, 255, 0.15)
+            OnSelect: =Back(ScreenTransition.Cover)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: =""
+            Width: =49
+            X: =40
+            Y: =40

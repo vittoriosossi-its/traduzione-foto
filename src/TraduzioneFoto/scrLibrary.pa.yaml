@@ -1,0 +1,416 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrLibrary:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - RectQuickActionBar1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =88
+            Visible: =false
+            Width: =Parent.Width
+      - LblAppName1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =88
+            Size: =27
+            Text: ="Biblioteca"
+            Width: =258
+            Wrap: =false
+            X: =118
+      - SearchIcon1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =Self.Width
+            Icon: =Icon.Search
+            PaddingBottom: =14
+            PaddingLeft: =14
+            PaddingRight: =14
+            PaddingTop: =14
+            Tooltip: ="Cerca"
+            Width: =txtSearchBook.Height
+            X: =txtSearchBook.X
+            Y: =txtSearchBook.Y
+      - Rectangle11:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 18, 107, 1)
+            Height: =2
+            Width: =Parent.Width
+            Y: =txtSearchBook.Y + txtSearchBook.Height
+      - htmlLibraryUI:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =Parent.Height
+            HtmlText: |-
+              ="
+              <div style='
+                font-family: Segoe UI, -apple-system, sans-serif;
+                background-color: #F8F6F0;
+                width: 100%;
+                height: " & htmlLibraryUI.Height & "px;
+                padding: 24px 20px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+              '>
+
+                <!-- HEADER CON TASTO INDIETRO E ICONE D'AZIONE -->
+                <div style='
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+                  color: #FFFFFF;
+                  padding: 14px 18px;
+                  border-radius: 18px;
+                  box-shadow: 0px 8px 24px rgba(44, 62, 80, 0.15);
+                  width: 100%;
+                  box-sizing: border-box;
+                '>
+                  <!-- Sinistra: Tasto Indietro e Titolo -->
+                  <div style='display: flex; align-items: center; gap: 12px;'>
+                    <div style='
+                      font-size: 40px;
+                      width: 40px;
+                      height: 40px;
+                      min-width: 40px;
+                      border-radius: 10px;
+                      background: rgba(255,255,255,0.18);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    '>⬅️</div>
+                    <div>
+                      <div style='font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #A0AEC0; font-weight: 600;'>Raccolte</div>
+                      <div style='font-size: 18px; font-weight: 700;'>Biblioteca</div>
+                    </div>
+                  </div>
+
+                  <!-- Destra: Spazio per Icone Azione PowerApps (Refresh, Sort, Add) -->
+                  <div style='display: flex; gap: 8px; align-items: center;'>
+                    <div style='width: 36px; height: 36px; background: rgba(255,255,255,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 32px;'>🔄</div>
+                    <div style='width: 36px; height: 36px; background: rgba(255,255,255,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 32px;'>⇅</div>
+                    <div style='width: 36px; height: 36px; background: rgba(255,255,255,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold;'>➕</div>
+                  </div>
+                </div>
+
+                <!-- CONTAINER BARRA DI RICERCA -->
+                <div style='
+                  background: #FFFFFF;
+                  border: 1px solid #E2E8F0;
+                  border-radius: 14px;
+                  padding: 10px 14px;
+                  box-shadow: 0px 4px 12px rgba(0,0,0,0.03);
+                  margin: 16px 0 12px 0;
+                  width: 100%;
+                  box-sizing: border-box;
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                '>
+                  <span style='font-size: 16px; opacity: 0.6;'>🔍</span>
+                  <!-- Spazio riservato al TextSearchBox1 -->
+                  <div style='flex-grow: 1;'></div>
+                </div>
+
+                <!-- CONTAINER DELLA GALLERIA (AREA CONTENUTO) -->
+                <div style='
+                  flex-grow: 1;
+                  width: 100%;
+                  box-sizing: border-box;
+                '></div>
+
+              </div>
+              "
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Width: =Parent.Width
+      - GalleryLibri:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =976
+            Items: |-
+              =Sort(
+                  Filter(
+                      L001Libri, 
+                      UserEmail = User().Email &&
+                      (IsBlank(txtSearchBook.Text) || txtSearchBook.Text in 'Author (Author0)' || txtSearchBook.Text in 'Title (Title0)')
+                  ),
+                  'Title (Title0)',
+                  If(SortDescending1, SortOrder.Ascending, SortOrder.Descending)
+              )
+            ShowScrollbar: =false
+            TabIndex: =1
+            TemplateSize: =92
+            Width: =Parent.Width
+            Y: =160
+          Children:
+            - Title2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =Self.Size * 1.8
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.'Title (Title0)'
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Parent.TemplateWidth - 173
+                  X: =103
+                  Y: =(Parent.TemplateHeight - (Self.Size * 1.8 + Subtitle2.Size * 1.8)) / 2
+            - Subtitle2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =Self.Size * 1.8
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =ThisItem.'Author (Author0)' & " - " & ThisItem.Categoria
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Title2.Width
+                  X: =Title2.X
+                  Y: =Title2.Y + Title2.Height
+            - Separator2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =8
+                  OnSelect: =Select(Parent)
+                  Width: =625
+                  Y: =84
+            - Rectangle2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =Parent.TemplateHeight - Separator2.Height
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+            - htmlBookCardUI:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  Font: =Font.'Open Sans'
+                  Height: =Parent.Height
+                  HtmlText: |-
+                    ="
+                    <div style='
+                      font-family: Segoe UI, -apple-system, sans-serif;
+                      background: #FFFFFF;
+                      border: 1px solid #E2E8F0;
+                      border-radius: 16px;
+                      padding: 14px 16px;
+                      margin-bottom: 10px;
+                      box-shadow: 0px 4px 12px rgba(0,0,0,0.04);
+                      display: flex;
+                      align-items: center;
+                      gap: 14px;
+                      box-sizing: border-box;
+                      width: 100%;
+                    '>
+                      <!-- ICONA / COPERTINA -->
+                      <div style='
+                        background: #EBF8FF;
+                        width: 48px;
+                        height: 48px;
+                        min-width: 48px;
+                        border-radius: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 22px;
+                      '>📖</div>
+
+                      <!-- DETTAGLI LIBRO -->
+                      <div style='flex-grow: 1; overflow: hidden;'>
+                        <div style='font-size: 16px; font-weight: 700; color: #1A202C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'>
+                          " & ThisItem.'Title (Title0)' & "
+                        </div>
+                        <div style='font-size: 13px; color: #718096; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'>
+                          " & ThisItem.'Author (Author0)' & " - " & ThisItem.Categoria & "
+                        </div>
+                      </div>
+
+                      <!-- FRECCIA SELEZIONE -->
+                      <div style='
+                        font-size: 18px;
+                        color: #A0AEC0;
+                        font-weight: bold;
+                      '>❯</div>
+                    </div>
+                    "
+                  OnSelect: =Select(Parent)
+                  Width: =625
+                  X: =4
+            - NextArrow2:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  AccessibleLabel: =Self.Tooltip
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(0, 0, 0, 0)
+                  DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                  DisabledColor: =RGBA(119, 119, 119, 1)
+                  Height: =50
+                  Icon: =Icon.ChevronRight
+                  OnSelect: |-
+                    =Set(varLibroSelezionato, ThisItem);
+                    Navigate(scrBookDetail, ScreenTransition.Cover)
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  TabIndex: =1
+                  Tooltip: ="Visualizza dettagli elementi"
+                  Width: =50
+                  X: =Parent.TemplateWidth - Self.Width - 12
+                  Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+            - Image2:
+                Control: Image@2.2.3
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Height: =49
+                  Image: =ThisItem.FotoCopertina
+                  OnSelect: =Select(Parent)
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Width: =60
+                  X: =23
+                  Y: =22
+      - IconRefresh1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: =Self.Tooltip
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0)
+            Height: =35
+            HoverFill: =RGBA(255, 255, 255, 0.15)
+            Icon: =Icon.Reload
+            OnSelect: =Refresh(L001Libri)
+            PaddingBottom: =22
+            PaddingLeft: =22
+            PaddingRight: =22
+            PaddingTop: =22
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            TabIndex: =0
+            Tooltip: ="Aggiorna elenco"
+            Width: =39
+            X: =464
+            Y: =41
+      - icoBacktoMainfromLib:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0)
+            Height: =47
+            HoverFill: =RGBA(0, 0, 0, 0.15)
+            Icon: =Icon.Leave
+            OnSelect: =Navigate(scrMainHome, ScreenTransition.Fade)
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            Rotation: =180
+            TabIndex: =1
+            Width: =48
+            X: =33
+            Y: =41
+      - icoNewBook:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: =Self.Tooltip
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0)
+            Height: =35
+            HoverFill: =RGBA(0, 0, 0, 0.15)
+            Icon: =Icon.Add
+            OnSelect: |-
+              =NewForm(FormNewBook);
+              Navigate(scrFormNewBook, ScreenTransition.Cover)
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            PaddingTop: =24
+            PressedBorderColor: =RGBA(0,0,0,0)
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            TabIndex: =0
+            Tooltip: ="Crea nuovo elemento"
+            Width: =40
+            X: =554
+            Y: =41
+      - IconSortUpDown1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: =Self.Tooltip
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 0, 0, 0)
+            Height: =35
+            HoverFill: =RGBA(0, 0, 0, 0.15)
+            Icon: =Icon.Sort
+            OnSelect: |-
+              =UpdateContext({SortDescending1: !SortDescending1})
+            PaddingBottom: =26
+            PaddingLeft: =26
+            PaddingRight: =26
+            PaddingTop: =26
+            PressedFill: =RGBA(0, 0, 0, 0.1)
+            TabIndex: =0
+            Tooltip: =If(SortDescending1, "Ordina l'elenco in ordine alfabetico inverso", "Ordina l'elenco in ordine alfabetico")
+            Width: =39
+            X: =509
+            Y: =41
+      - txtSearchBook:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            AccessibleLabel: ="1"
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderStyle: =BorderStyle.None
+            Default: =""
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Open Sans'
+            Height: =34
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            PaddingLeft: =70
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =7
+            RadiusTopLeft: =0
+            RadiusTopRight: =7
+            Width: =605
+            X: =10
+            Y: =112
